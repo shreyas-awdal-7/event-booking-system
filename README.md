@@ -4,7 +4,7 @@ A full-stack event booking platform where users can discover events, reserve sea
 
 **Built with Spring Boot, React and MySQL.** The core focus is **safe concurrent seat booking**: two users can never book the same last seat.
 
-> 🔗 **Live Demo:** [event-booking-system-gilt-one.vercel.app](https://event-booking-system-gilt-one.vercel.app) (frontend demo with sample events; run the backend locally for real bookings)
+> 🔗 **Live Demo:** [event-booking-system-gilt-one.vercel.app](https://event-booking-system-gilt-one.vercel.app) (free server: the first load can take 1–2 minutes; the hosted demo uses an in-memory H2 database that resets on restart, the normal setup uses MySQL)
 > 👤 **Demo login:** User `demo@eventbooking.com` / `demo123` · Admin `admin@eventbooking.com` / `admin123`
 
 ![Home](screenshots/home.png)
