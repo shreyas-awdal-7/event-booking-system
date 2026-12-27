@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import api from '../api/client'
-import { filterSampleEvents, sampleCategories } from '../api/sampleEvents'
+import { filterSampleEvents, sampleCategories, sampleEvents } from '../api/sampleEvents'
 import EventCard from '../components/EventCard'
 import Loader from '../components/Loader'
 
@@ -17,6 +17,7 @@ export default function Home() {
   const [category, setCategory] = useState('')
   const [loading, setLoading] = useState(true)
   const [demoMode, setDemoMode] = useState(false)
+  const [slow, setSlow] = useState(false)
 
   useEffect(() => {
     api
@@ -24,6 +25,15 @@ export default function Home() {
       .then((res) => setCategories(res.data))
       .catch(() => setCategories(sampleCategories))
   }, [])
+
+  // Free server ko jaagne me 1-2 minute lagte hain, tab tak user ko batao
+  useEffect(() => {
+    if (!loading) return setSlow(false)
+    const timer = setTimeout(() => setSlow(true), 3000)
+    return () => clearTimeout(timer)
+  }, [loading])
+
+  const firstLoad = loading && events.length === 0 && !search && !category
 
   // Search pe 300ms debounce. Backend na mile toh demo events dikhao.
   useEffect(() => {
@@ -95,7 +105,20 @@ export default function Home() {
           )}
         </div>
 
-        {loading ? (
+        {slow && (
+          <p role="status" className="mb-6 rounded-xl bg-indigo-50 px-4 py-3 text-sm text-indigo-900">
+            The free server is starting. Booking opens in 1 to 2 minutes, and this page will update on its own.
+          </p>
+        )}
+
+        {firstLoad ? (
+          // Preview only: ids and seats come from the server, so cards are not clickable yet
+          <div inert className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {sampleEvents.map((event) => (
+              <EventCard key={event.id} event={event} />
+            ))}
+          </div>
+        ) : loading ? (
           <Loader />
         ) : events.length === 0 ? (
           <p className="py-16 text-center text-slate-500">No upcoming events found.</p>
