@@ -7,8 +7,8 @@ import com.eventbooking.repository.EventRepository;
 import com.eventbooking.repository.UserRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.SmartInitializingSingleton;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
@@ -17,7 +17,8 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Component
-public class DataSeeder implements CommandLineRunner {
+// Runs before the web server starts, so the first request already sees the events
+public class DataSeeder implements SmartInitializingSingleton {
 
     private static final Logger log = LoggerFactory.getLogger(DataSeeder.class);
 
@@ -36,7 +37,7 @@ public class DataSeeder implements CommandLineRunner {
     }
 
     @Override
-    public void run(String... args) {
+    public void afterSingletonsInstantiated() {
         if (!seedEnabled) return;
 
         createUser("Admin", "admin@eventbooking.com", "admin123", Role.ADMIN);
