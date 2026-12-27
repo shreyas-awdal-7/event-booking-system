@@ -1,49 +1,96 @@
-// Backend na mile (jaise sirf frontend deploy ho) tab dikhane ke liye demo events
-const daysFromNow = (days) => {
-  const d = new Date()
-  d.setDate(d.getDate() + days)
-  d.setHours(18, 0, 0, 0)
-  return d.toISOString()
-}
+// Shown when the backend is not reachable. Same events as DataSeeder.java.
+const image = (id) => `https://images.unsplash.com/photo-${id}?w=800`
 
-export const sampleEvents = [
+const EVENTS = [
   {
-    id: 1, title: 'Sunburn Arena ft. DJ Snake', category: 'Music', venue: 'Mahalaxmi Lawns, Pune',
-    eventDate: daysFromNow(10), price: 1499, totalSeats: 200, availableSeats: 146,
-    description: "India's biggest EDM night with live performances and stunning visuals.",
-    imageUrl: 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=800',
+    title: 'Vijay Hazare Trophy: Haryana vs Mumbai', category: 'Sports', venue: 'Bengaluru',
+    eventDate: '2026-12-29T09:00', price: 199, totalSeats: 300,
+    description: 'Domestic one-day cricket, Elite group match.',
+    imageUrl: image('1624526267942-ab0ff8a3e972'),
   },
   {
-    id: 2, title: 'Stand-Up Comedy Night', category: 'Comedy', venue: 'Phoenix Marketcity, Pune',
-    eventDate: daysFromNow(5), price: 499, totalSeats: 120, availableSeats: 8,
-    description: 'An evening of laughter with top stand-up comedians.',
-    imageUrl: 'https://images.unsplash.com/photo-1585699324551-f6c309eedeca?w=800',
+    title: 'HOME Festival', category: 'Music', venue: 'Vagator, Goa',
+    eventDate: '2026-12-29T18:00', price: 3999, totalSeats: 250,
+    description: 'Two-day festival with Arijit Singh, Karan Aujla, King, Jasleen Royal and more. Check the organiser for timings.',
+    imageUrl: image('1470229722913-7c0e2dbbafd3'),
   },
   {
-    id: 3, title: 'Tech Conference 2026', category: 'Conference', venue: 'JW Marriott, Bangalore',
-    eventDate: daysFromNow(21), price: 2999, totalSeats: 300, availableSeats: 212,
-    description: 'Talks on AI, cloud and full-stack engineering from industry leaders.',
-    imageUrl: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800',
+    title: 'Anjunadeep Open Air Goa', category: 'Music', venue: 'Thalassa, Ashwem, Goa',
+    eventDate: '2026-12-31T16:00', price: 2999, totalSeats: 200,
+    description: "New Year's Eve beach party with Romain Garcia, Lawrence Hart and Quivver.",
+    imageUrl: image('1514525253161-7a46d19cd819'),
   },
   {
-    id: 4, title: 'IPL Screening: MI vs CSK', category: 'Sports', venue: 'PVR Icon, Mumbai',
-    eventDate: daysFromNow(3), price: 299, totalSeats: 80, availableSeats: 0,
-    description: 'Watch the big match live on the big screen with fellow fans.',
-    imageUrl: 'https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=800',
+    title: 'No Plans Club: New Year Stand-up', category: 'Comedy', venue: 'Laugh and Vibe Club, Pune',
+    eventDate: '2026-12-31T20:45', price: 199, totalSeats: 80,
+    description: "Four stand-up comedians on having no New Year's plans.",
+    imageUrl: image('1527224857830-43a7acc85260'),
   },
   {
-    id: 5, title: 'Marathi Natak: Natsamrat', category: 'Theatre', venue: 'Balgandharva Rangmandir, Pune',
-    eventDate: daysFromNow(14), price: 399, totalSeats: 150, availableSeats: 97,
-    description: 'A classic Marathi play performed by a renowned theatre group.',
-    imageUrl: 'https://images.unsplash.com/photo-1503095396549-807759245b35?w=800',
+    title: 'Halwa by Amit Tandon', category: 'Comedy', venue: 'Backspace, Pune',
+    eventDate: '2027-01-01T20:00', price: 499, totalSeats: 120,
+    description: 'Stand-up comedy show on the first evening of the year.',
+    imageUrl: image('1516280440614-37939bbacd81'),
   },
   {
-    id: 6, title: 'Full-Stack Bootcamp Workshop', category: 'Workshop', venue: 'Online / Pune',
-    eventDate: daysFromNow(7), price: 0, totalSeats: 50, availableSeats: 31,
-    description: 'Hands-on workshop: build and deploy a Spring Boot + React app.',
-    imageUrl: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800',
+    title: 'India vs Zimbabwe, 1st ODI', category: 'Sports', venue: 'Eden Gardens, Kolkata',
+    eventDate: '2027-01-03T14:00', price: 999, totalSeats: 500,
+    description: 'First match of the three-match ODI series.',
+    imageUrl: image('1540747913346-19e32dc3e97e'),
   },
-].sort((a, b) => new Date(a.eventDate) - new Date(b.eventDate))
+  {
+    title: 'India vs Zimbabwe, 2nd ODI', category: 'Sports', venue: 'Rajiv Gandhi International Stadium, Hyderabad',
+    eventDate: '2027-01-06T14:00', price: 999, totalSeats: 500,
+    description: 'Second match of the three-match ODI series.',
+    imageUrl: image('1531415074968-036ba1b575da'),
+  },
+  {
+    title: 'Samay Raina Live', category: 'Comedy', venue: 'Jawaharlal Nehru Memorial Hall, Pune',
+    eventDate: '2027-01-08T20:00', price: 999, totalSeats: 150,
+    description: 'Live stand-up comedy show.',
+    imageUrl: image('1585699324551-f6c309eedeca'),
+  },
+  {
+    title: 'India vs Zimbabwe, 3rd ODI', category: 'Sports', venue: 'Wankhede Stadium, Mumbai',
+    eventDate: '2027-01-09T14:00', price: 1299, totalSeats: 500,
+    description: 'Final match of the three-match ODI series.',
+    imageUrl: image('1540747913346-19e32dc3e97e'),
+  },
+  {
+    title: 'Satinder Sartaaj Live', category: 'Music', venue: 'MMRDA Grounds, Mumbai',
+    eventDate: '2027-01-17T19:00', price: 1499, totalSeats: 300,
+    description: 'An evening of Punjabi music and poetry.',
+    imageUrl: image('1493225457124-a3eb161ffa5f'),
+  },
+  {
+    title: 'India vs Australia, 1st Test', category: 'Sports', venue: 'Nagpur',
+    eventDate: '2027-01-21T09:30', price: 799, totalSeats: 500,
+    description: 'Opening Test of the Border-Gavaskar Trophy, 21 to 25 January.',
+    imageUrl: image('1624526267942-ab0ff8a3e972'),
+  },
+  {
+    title: 'Lollapalooza India', category: 'Music', venue: 'Mahalaxmi Race Course, Mumbai',
+    eventDate: '2027-01-23T12:00', price: 6999, totalSeats: 400,
+    description: 'Two-day festival with Olivia Dean, Limp Bizkit, KATSEYE and Fontaines D.C.',
+    imageUrl: image('1533174072545-7a4b6ad7a6c3'),
+  },
+  {
+    title: 'Gorillaz: The Mountain Tour', category: 'Music', venue: 'Jio World Garden, Mumbai',
+    eventDate: '2027-01-27T18:00', price: 4999, totalSeats: 300,
+    description: 'First India tour by the virtual band.',
+    imageUrl: image('1492684223066-81342ee5ff30'),
+  },
+  {
+    title: 'Foo Fighters', category: 'Music', venue: 'Bengaluru Live, Bengaluru',
+    eventDate: '2027-01-29T15:00', price: 5999, totalSeats: 300,
+    description: 'First India concert by the American rock band.',
+    imageUrl: image('1459749411175-04bf5292ceea'),
+  },
+]
+
+export const sampleEvents = EVENTS
+  .map((e, i) => ({ ...e, id: i + 1, availableSeats: e.totalSeats }))
+  .filter((e) => new Date(e.eventDate) > new Date())
 
 export const sampleCategories = [...new Set(sampleEvents.map((e) => e.category))].sort()
 

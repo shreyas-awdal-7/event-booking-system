@@ -13,6 +13,9 @@ export default function App() {
   return (
     <div className="min-h-screen">
       <Navbar />
+      <p className="bg-amber-50 px-4 py-2 text-center text-sm text-amber-900">
+        Demo project. Event dates come from public listings, but prices, seats and payments are not real and no ticket is issued.
+      </p>
       <main className="mx-auto max-w-6xl px-4 py-8">
         <Routes>
           <Route path="/" element={<Home />} />
